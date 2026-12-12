@@ -1,0 +1,73 @@
+# ---------------------------------------------------------------------
+# Site settings
+#
+# Replace YOUR-HANDLE where it appears below. Everything else is set.
+# ---------------------------------------------------------------------
+title: "Bui Thanh Long"
+tagline: "AI Engineer at Secora and doctoral researcher"
+
+description: >-
+  Bui Thanh Long is a software engineer and a doctoral researcher at the
+  University of Wollongong, working on large language models for software
+  project management.
+
+author:
+  name: "Bui Thanh Long"
+  email: "thlong.hcm@gmail.com"
+  location: "Wollongong, Australia"
+  linkedin: "https://www.linkedin.com/in/thanhlongb/"
+
+# Deployment target. Edit these two lines for the account and repository
+# that will host the site, then rebuild before publishing.
+#   project site:  url: "https://<account>.github.io"   baseurl: "/<repository>"
+#   custom domain: url: "https://<domain>"              baseurl: ""
+url: "https://thanhlongb.com"
+baseurl: ""
+
+lang: en
+timezone: Australia/Sydney
+
+# ---------------------------------------------------------------------
+# Content
+#
+# Writing is a collection, not a posts folder. Add one file to _writing/
+# and it appears in the Writing rail on the home page and in the feed.
+# `order` sets its position in the rail and in the previous and next
+# links on an article. `date` is what the card shows.
+# ---------------------------------------------------------------------
+collections:
+  writing:
+    output: false  # hidden until there is writing; set to true to restore
+    permalink: /writing/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: writing
+    values:
+      layout: article
+      surface: surface-article
+      section: writing
+
+# ---------------------------------------------------------------------
+# Build settings
+# ---------------------------------------------------------------------
+permalink: pretty
+future: false
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  auto_ids: true
+  hard_wrap: false
+  syntax_highlighter: rouge
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - Makefile
+  - .bundle
+  - vendor
+  - scripts
+  - _mockup

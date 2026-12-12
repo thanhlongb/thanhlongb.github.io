@@ -1,0 +1,16 @@
+{% comment %}
+  One card in the Writing rail.
+
+  Usage: include writing-card.html with item=<a document from site.writing>.
+  The rail reads its entries from the writing collection, so adding a file to
+  _writing/ is the only step needed to add a card. `order` sets the position,
+  `date` is what the card shows, and an optional `thumbnail` replaces the
+  placeholder block with an image.
+{% endcomment %}
+<li class="card">
+  <a class="cardlink" href="{{ include.item.url | relative_url }}">
+    <div class="shot">{%- if include.item.thumbnail -%}<img src="{{ include.item.thumbnail | relative_url }}" alt="" loading="lazy">{%- else -%}Image{%- endif -%}</div>
+    <div class="cap"><span>{{ include.item.title }}</span>{% include card-arrow.html %}</div>
+    <p class="date">{{ include.item.date | date: "%B %Y" }}</p>
+  </a>
+</li>

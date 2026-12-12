@@ -1,0 +1,14 @@
+{% comment %}
+  The site footer. Identical markup on every page, on its own black ground so
+  it reads the same on the home surface and on an article.
+{% endcomment %}
+<footer class="sitefoot">
+  <p class="kicker">Open to research collaboration and engineering work.</p>
+  <div class="footrow">
+    <ul>
+      <li><a href="mailto:{{ site.author.email }}">Email</a></li>
+      <li><a href="{{ site.author.linkedin }}" target="_blank" rel="me noopener">LinkedIn</a></li>
+    </ul>
+    <span>&copy; {{ site.time | date: "%Y" }} {{ site.author.name }}</span>
+  </div>
+</footer>

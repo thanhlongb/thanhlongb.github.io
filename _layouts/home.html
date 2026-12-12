@@ -1,0 +1,61 @@
+---
+layout: default
+---
+{%- comment -%}
+  The home page. One scroll, three sections and the site footer:
+
+    hero     greeting, intro, and the fact row, from this page's front matter
+    writing  a rail of cards built from the writing collection
+    about    the rows in this page's markdown body
+{%- endcomment -%}
+<section class="panel panel-hero">
+  {% comment %} Top bar hidden on the home page. {% include site-nav.html %} {% endcomment %}
+
+  <div class="hero">
+  <figure class="portrait">
+    {%- if page.portrait and page.portrait != "" %}
+    <img src="{{ page.portrait | relative_url }}" alt="{{ page.portrait_alt }}">
+    {%- else %}
+    <div class="portrait-empty">Portrait</div>
+    {%- endif %}
+  </figure>
+  <div class="hero-main">
+  <div class="hero-body">
+    <p class="greeting">{{ page.greeting }}</p>
+    <p class="intro">{{ page.intro }}</p>
+  </div>
+
+  {%- if page.facts %}
+  <dl class="facts">
+    {%- for f in page.facts %}
+    <div><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd></div>
+    {%- endfor %}
+  </dl>
+  {%- endif %}
+  </div>
+
+  </div>
+</section>
+
+{% comment %} Writing hidden until there is writing. Remove this comment tag to restore.
+<section class="slab sec" id="writing">
+  <h2 class="display">Writing</h2>
+  <div class="rail-wrap">
+    <ul class="rail">
+      {%- assign items = site.writing | sort: "order" %}
+      {%- for item in items %}
+      {% include writing-card.html item=item %}
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+{% endcomment %}
+
+{% comment %} About hidden. Remove this comment tag to restore.
+<section class="panel sec" id="about">
+  <h2 class="display">About me</h2>
+  <div class="rows">
+{{ content }}
+  </div>
+</section>
+{% endcomment %}

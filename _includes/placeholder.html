@@ -1,0 +1,11 @@
+{% comment %}
+  Marks a block of content that still has to be written.
+
+  Usage, from any page: include this file and pass a label and a text
+  parameter, for example label="To write" and text="What belongs here."
+
+  The label is the small uppercase tag. The text is the note. Both are
+  styled in assets/css/style.css section 10. Deleting the include removes
+  the marker.
+{% endcomment %}
+<div class="placeholder" data-label="{{ include.label | default: 'Placeholder' }}">{{ include.text | default: 'Replace this block with your own content.' }}</div>

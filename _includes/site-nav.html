@@ -1,0 +1,16 @@
+{% comment %}
+  The top bar. Both destinations live on the home page, so these are anchors
+  and they work from any page in the site. An article marks Writing current.
+  The current item is marked by opacity alone, not by the dot.
+{% endcomment %}
+<div class="bar">
+  <span>{{ site.author.name }}</span>
+  <nav>
+    {% comment %} Writing hidden until there is writing.
+    <a href="{{ '/#writing' | relative_url }}"{% if page.section == 'writing' %} aria-current="page"{% endif %}>Writing</a>
+    {% endcomment %}
+    {% comment %} About hidden.
+    <a href="{{ '/#about' | relative_url }}">About me</a>
+    {% endcomment %}
+  </nav>
+</div>

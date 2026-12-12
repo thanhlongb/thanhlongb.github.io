@@ -1,0 +1,68 @@
+---
+layout: default
+---
+{%- assign sorted = site.writing | sort: "order" -%}
+{%- assign idx = nil -%}
+{%- for item in sorted -%}
+  {%- if item.url == page.url -%}{%- assign idx = forloop.index0 -%}{%- endif -%}
+{%- endfor -%}
+
+<header class="head">
+  <div class="col">
+    {% include site-nav.html %}
+
+    <a class="backlink" href="{{ '/#writing' | relative_url }}">{% include back-arrow.html %} All writing</a>
+
+    <h1 class="headline">{{ page.title }}</h1>
+
+    {%- if page.summary %}
+    <p class="summary">{{ page.summary }}</p>
+    {%- endif %}
+
+    {%- if page.facts %}
+    <dl class="facts">
+      {%- for f in page.facts %}
+      <div><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd></div>
+      {%- endfor %}
+    </dl>
+    {%- endif %}
+  </div>
+</header>
+
+{%- if page.takeaways %}
+<section class="takeaways">
+  <div class="col">
+    <h2 class="tk-title">Takeaways</h2>
+    <ul class="findings">
+      {%- for t in page.takeaways %}
+      <li><span class="mk">{% include dot.html size=7 %}</span><span>{{ t }}</span></li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+{%- endif %}
+
+<article class="article">
+  <div class="col">
+{{ content }}
+  </div>
+</article>
+
+<section class="footnav">
+  <div class="col">
+    <div class="pager">
+      {%- if idx and idx > 0 %}
+      {%- assign prev_i = idx | minus: 1 %}
+      {%- assign prev = sorted[prev_i] %}
+      <a href="{{ prev.url | relative_url }}">{% include back-arrow.html %} {{ prev.title }}</a>
+      {%- else %}
+      <span></span>
+      {%- endif %}
+      {%- assign nexti = idx | plus: 1 %}
+      {%- if idx and nexti < sorted.size %}
+      {%- assign next = sorted[nexti] %}
+      <a class="r" href="{{ next.url | relative_url }}">{{ next.title }} {% include card-arrow.html %}</a>
+      {%- endif %}
+    </div>
+  </div>
+</section>

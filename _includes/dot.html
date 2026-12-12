@@ -1,0 +1,9 @@
+{% comment %}
+  The site mark: a plain dot, nothing else.
+
+  Usage: pass a size in pixels, for example dot.html with size=6.
+  The radius is derived from the size so the circle always fills the viewBox.
+{% endcomment %}
+{%- assign s = include.size | default: 6 -%}
+{%- assign r = s | divided_by: 2.0 -%}
+<svg class="dot" width="{{ s }}" height="{{ s }}" viewBox="0 0 {{ s }} {{ s }}" fill="currentColor" aria-hidden="true"><circle cx="{{ r }}" cy="{{ r }}" r="{{ r }}"/></svg>
